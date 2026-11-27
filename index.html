@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07142f">
+  <meta name="description" content="KITACOBA — platform ujian digital sekolah.">
+  <link rel="icon" type="image/png" href="kitacoba-icon.png">
+  <link rel="apple-touch-icon" href="kitacoba-icon.png">
+  <title>KITACOBA — Ujian Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="./kitacoba-icon.png"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient a1"></div><div class="ambient a2"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="KITACOBA beranda"><img class="brand-logo" src="kitacoba-logo.png" alt="Logo KITACOBA"><span>KITACOBA<small>UJIAN DIGITAL</small></span></a>
+    <div class="top-actions"><button id="themeToggle" class="btn btn-ghost" type="button" aria-label="Ganti tema">☾</button><button id="languageToggle" class="btn btn-ghost" type="button">ID / EN</button><span class="status-dot"></span><span id="connectionLabel">Menghubungkan...</span><button id="logoutBtn" class="btn btn-ghost hidden">Keluar</button></div>
+  </header>
+  <main id="app" class="shell">
+    <section id="loadingView" class="loading-screen"><div class="loading-glow"></div><img class="loading-logo" src="kitacoba-logo.png" alt="KITACOBA"><div class="loading-track"><span></span></div><h2>Menyiapkan KITACOBA</h2><p id="loadingMessage">Menghubungkan layanan dan memeriksa sesi...</p><div id="loadingError" class="message hidden"></div><button id="retryConnection" class="btn btn-primary hidden" type="button">Coba lagi</button></section>
+    <section id="authView" class="auth-layout hidden">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> PLATFORM UJIAN SEKOLAH</div>
+        <h1>Belajar, berlatih,<br><em>dan buktikan.</em></h1>
+        <p>Pengalaman ujian digital yang rapi, fokus, dan mudah digunakan untuk siswa maupun pengelola.</p>
+        <div class="hero-stats"><div><b>01</b><span>Masuk dengan aman</span></div><div><b>02</b><span>Kerjakan ujian</span></div><div><b>03</b><span>Jawaban tersimpan</span></div></div>
+      </div>
+      <div class="auth-card panel">
+        <div class="tabs"><button class="tab active" data-tab="studentLogin">Masuk Siswa</button><button class="tab" data-tab="studentRegister">Daftar</button><button class="tab" data-tab="adminLogin">Admin</button></div>
+        <div id="studentLogin" class="auth-pane">
+          <div class="card-heading"><span class="mini-icon">↗</span><h2>Selamat datang</h2><p>Masuk untuk melihat ujian kelasmu.</p></div>
+          <form id="studentLoginForm"><label>NISN</label><input name="nisn" inputmode="numeric" required placeholder="Masukkan NISN"><label>Password</label><input name="password" type="password" required placeholder="Masukkan password"><button class="btn btn-primary full">Masuk ke KITACOBA <span>→</span></button></form>
+        </div>
+        <div id="studentRegister" class="auth-pane hidden">
+          <div class="card-heading"><span class="mini-icon">＋</span><h2>Buat akun siswa</h2><p>Gunakan data yang benar dan sesuai kelas.</p></div>
+          <form id="studentRegisterForm"><label>Nama lengkap</label><input name="name" required placeholder="Nama sesuai daftar sekolah"><label>NISN</label><input name="nisn" inputmode="numeric" required placeholder="Nomor induk siswa nasional"><label>Kelas</label><select name="classId" id="registerClass" required><option value="">Pilih kelas</option></select><label>Password</label><input name="password" type="password" minlength="6" required placeholder="Minimal 6 karakter"><button class="btn btn-primary full">Daftar akun <span>→</span></button></form>
+        </div>
+        <div id="adminLogin" class="auth-pane hidden">
+          <div class="card-heading"><span class="mini-icon">⌘</span><h2>Login Admin</h2><p>Area pengelolaan KITACOBA.</p></div>
+          <form id="adminLoginForm"><label>Email admin Firebase</label><input name="email" type="email" required placeholder="admin@sekolah.sch.id"><label>Password</label><input name="password" type="password" required placeholder="Password admin"><button class="btn btn-primary full">Masuk dashboard <span>→</span></button></form>
+          <p class="hint">Akun admin dibuat melalui Firebase Authentication dan diberi hak akses admin.</p>
+        </div>
+        <div id="authMessage" class="message hidden"></div>
+      </div>
+    </section>
+    <section id="dashboardView" class="hidden">
+      <div class="welcome-row"><div><div class="eyebrow">RUANG KERJA DIGITAL</div><h1 id="welcomeTitle">Dashboard</h1><p id="welcomeSubtitle">Kelola aktivitas ujian dari satu tempat.</p></div><div class="date-chip" id="todayLabel"></div></div>
+      <div id="adminArea" class="hidden">
+        <nav class="admin-nav" id="adminNav">
+          <button class="nav-item active" data-page="overview">◫ <span>Ringkasan</span></button>
+          <button class="nav-item" data-page="classes">▦ <span>Kelas</span></button>
+          <button class="nav-item" data-page="students">♙ <span>Siswa</span></button>
+          <button class="nav-item" data-page="subjects">▤ <span>Mata Pelajaran</span></button>
+          <button class="nav-item" data-page="questions">▧ <span>Bank Soal</span></button>
+          <button class="nav-item" data-page="exams">◷ <span>Ujian & Token</span></button>
+          <button class="nav-item" data-page="results">▥ <span>Rekap Nilai</span></button>
+          <button class="nav-item" data-page="about">ⓘ <span>Tentang KITACOBA</span></button>
+          <button class="nav-item" data-page="settings">⚙ <span>Pengaturan</span></button>
+        </nav>
+        <div id="adminContent" class="content-area"></div>
+      </div>
+      <div id="studentArea" class="hidden"><div id="studentContent" class="content-area"></div></div>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> KITACOBA <span>•</span> Ujian Digital</footer>
+  <script type="module" src="app.js"></script>
+</body></html>
