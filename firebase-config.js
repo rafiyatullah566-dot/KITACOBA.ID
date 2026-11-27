@@ -1,4 +1,3 @@
-
 export const firebaseConfig = {
   apiKey: "AIzaSyCD62Hhd-oOGFxg9NexEbhGkLsmNSXzvME",
   authDomain: "kitacoba-6758f.firebaseapp.com",
