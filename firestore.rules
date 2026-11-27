@@ -1,36 +1,69 @@
+
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    function signedIn() { return request.auth != null; }
-    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
-    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin";
+    }
+
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
 
     match /users/{uid} {
       allow read: if isAdmin() || isSelf(uid);
-      allow create: if isSelf(uid) && request.resource.data.role == "student"
-                    && request.resource.data.keys().hasOnly(["name","nisn","classId","role","createdAt"]);
-      allow update: if isAdmin();
-      allow delete: if isAdmin();
+
+      allow create: if isSelf(uid)
+        && request.resource.data.role == "student"
+        && request.resource.data.keys().hasOnly([
+          "name", "nisn", "classId", "role", "createdAt"
+        ]);
+
+      allow update, delete: if isAdmin();
     }
-    match /classes/{id} { allow read: if signedIn(); allow write: if isAdmin(); }
-    match /subjects/{id} { allow read: if signedIn(); allow write: if isAdmin(); }
-    match /exams/{id} {
-      // Catatan: token harus dipindahkan ke dokumen privat/server sebelum ujian produksi.
-      allow read: if isAdmin() || (signedIn() && resource.data.active == true);
+
+    match /classes/{id} {
+      allow read: if signedIn();
       allow write: if isAdmin();
     }
-    // Kunci jawaban tidak boleh dibaca siswa. Sajikan soal tanpa kunci melalui backend tepercaya.
+
+    match /subjects/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /exams/{id} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.active == true);
+      allow write: if isAdmin();
+    }
+
     match /questions/{id} {
       allow read, write: if isAdmin();
     }
+
     match /answerDrafts/{id} {
-      allow read, write: if isAdmin() || (signedIn() && id.matches(request.auth.uid + "_.*"));
+      allow read, write: if isAdmin()
+        || (signedIn() && id.matches(request.auth.uid + "_.*"));
     }
+
     match /results/{id} {
       allow read: if isAdmin();
-      // Siswa tidak boleh mengirim nilai dari browser. Nilai harus dibuat Cloud Function/Admin SDK.
-      allow create, update, delete: if isAdmin();
+
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid;
+
+      allow update, delete: if isAdmin();
     }
+
     match /siteSettings/{id} {
       allow read: if signedIn();
       allow create, update, delete: if isAdmin();
